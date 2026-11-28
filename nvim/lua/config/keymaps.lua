@@ -8,7 +8,7 @@ local function map_run_cpp(buf)
     -- Absolute paths so the binary isn't looked up on $PATH and spaces/quotes are safe
     local file = vim.fn.shellescape(vim.fn.expand("%:p"))
     local out = vim.fn.shellescape(vim.fn.expand("%:p:r"))
-    local cmd = string.format("clang++ -std=c++20 %s -o %s && %s", file, out, out)
+    local cmd = string.format("clang++ -std=c++23 %s -o %s && %s", file, out, out)
 
     -- Uses LazyVim's built-in snacks terminal
     if Snacks and Snacks.terminal then
