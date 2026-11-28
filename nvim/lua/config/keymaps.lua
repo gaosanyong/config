@@ -4,11 +4,27 @@
 
 local function map_run_cpp(buf)
   vim.keymap.set("n", "<leader>r", function()
-    vim.cmd("write")
-    -- Absolute paths so the binary isn't looked up on $PATH and spaces/quotes are safe
-    local file = vim.fn.shellescape(vim.fn.expand("%:p"))
-    local out = vim.fn.shellescape(vim.fn.expand("%:p:r"))
-    local cmd = string.format("clang++ -std=c++23 %s -o %s && %s", file, out, out)
+    local ft = vim.bo[buf].filetype
+    local compiler = (ft == "c") and "clang -std=c23" or "clang++ -std=c++23"
+
+    local file = vim.api.nvim_buf_get_name(buf)
+    local tmp = false
+    if file == "" then
+      tmp = true
+      file = vim.fn.tempname() .. (ft == "c" and ".c" or ".cpp")
+      local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+      vim.fn.writefile(lines, file)
+    else
+      if vim.bo[buf].modified then
+        vim.api.nvim_buf_call(buf, function()
+          vim.cmd("silent write")
+        end)
+      end
+    end
+    local out = vim.fn.shellescape(vim.fn.fnamemodify(file, ":r"))
+    file = vim.fn.shellescape(file)
+    local cleanup = tmp and string.format("; rm -f %s %s", file, out) or ""
+    local cmd = string.format("%s %s -Wall -Wextra -o %s && %s%s", compiler, file, out, out, cleanup)
 
     -- Uses LazyVim's built-in snacks terminal
     if Snacks and Snacks.terminal then
@@ -17,7 +33,7 @@ local function map_run_cpp(buf)
     else
       vim.cmd("split | terminal " .. cmd)
     end
-  end, { buffer = buf, desc = "Run C++ in Terminal" })
+  end, { buffer = buf, desc = "Run C/C++ in Terminal" })
 end
 
 vim.api.nvim_create_autocmd("FileType", {
