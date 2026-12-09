@@ -5,6 +5,8 @@
 [[ -e "$HOME/.bash_alias"    ]] && source "$HOME/.bash_alias"
 [[ -e "$HOME/.bash_function" ]] && source "$HOME/.bash_function"
 
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
 if [[ -n "$NVIM" && -n "$NVIM_PARENT_TERM" ]]; then
   export TERM="$NVIM_PARENT_TERM"
 fi
@@ -37,7 +39,6 @@ else
   eval "$(oh-my-posh init bash --config "$HOME/.themes/${LC_THEME//-/_}.omp.json")"
 fi
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(fzf --bash)"
 eval "$(zoxide init bash)"
 
