@@ -44,6 +44,7 @@ bindings = [
   { key = "K", mods = "Command", chars = "\u001bk"},
   { key = "Left", mods = "Command", chars = "\u0001"},
   { key = "Right", mods = "Command", chars = "\u0005"},
+  { key = "Enter", mods = "Shift", chars = "\u001b\r"},  # Shift+Enter = newline in Claude Code with tmux
 ]
 
 [selection]
