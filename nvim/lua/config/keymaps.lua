@@ -52,3 +52,13 @@ end
 
 -- Type ;; in insert mode to put a semicolon at the end of the line
 vim.keymap.set("i", ";;", "<Esc>A;", { desc = "Append semicolon to end of line" })
+
+-- Open terminal in the current file's directory
+vim.keymap.set("n", "<c-/>", function()
+  Snacks.terminal(nil, { cwd = vim.fn.expand("%:p:h") })
+end, { desc = "Terminal (Current File Dir)" })
+
+-- Map <c-_> as well (many terminals send <c-_> when you press Ctrl+/)
+vim.keymap.set("n", "<c-_>", function()
+  Snacks.terminal(nil, { cwd = vim.fn.expand("%:p:h") })
+end, { desc = "which_key_ignore" })
